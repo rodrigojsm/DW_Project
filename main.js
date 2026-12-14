@@ -1,6 +1,8 @@
 const { app, ipcMain, BrowserWindow } = require('electron')
 const path = require('path')
 
+const VIDEOFOLDER = './Videos/'
+
 async function main() {
 	await app.whenReady()
 
@@ -9,14 +11,14 @@ async function main() {
 		width: 1000, height: 700,
 		titleBarStyle: 'hidden',
 		titleBarOverlay: {
-			symbolColor: '#FFF',
+			symbolColor: '#ededed',
 			color: '#2b252c',
 			height: 10
 		}
 	})
 
 	window.on('closed', () => app.quit())
-	window.loadFile('Login.html')
+	window.loadFile('client/Login.html')
 }
 
 main()

@@ -31,7 +31,7 @@ video {
 
 @font-face {
     font-family: "BalatroFont";
-    src: url("fonts/m6x11plus.ttf") format("truetype");
+    src: url("../fonts/m6x11plus.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
 }

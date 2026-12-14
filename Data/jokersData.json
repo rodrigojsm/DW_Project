@@ -1,0 +1,109 @@
+{
+  "Jokers": [
+    {
+      "Name": "Joker",
+      "Rarity": "Common",
+      "Type": "+m",
+      "Description": "+4 Mult",
+      "Image": "Joker_Imgs/80px-Joker.webp"
+    },
+    {
+      "Name": "Greedy Joker",
+      "Rarity": "Common",
+      "Type": "+m",
+      "Description": "Played cards with Diamond suit give +3 Mult when scored",
+      "Image": "Joker_Imgs/80px-Greedy_Joker.webp"
+    },
+    {
+      "Name": "Lusty Joker",
+      "Rarity": "Common",
+      "Type": "+m",
+      "Description": "Played cards with Heart suit give +3 Mult when scored",
+      "Image": "Joker_Imgs/80px-Lusty_Joker.webp"
+    },
+    {
+      "Name": "Wrathful Joker",
+      "Rarity": "Common",
+      "Type": "+m",
+      "Description": "Played cards with Spade suit give +3 Mult when scored",
+      "Image": "Joker_Imgs/80px-Wrathful_Joker.webp"
+    },
+    {
+      "Name": "Gluttonous Joker",
+      "Rarity": "Common",
+      "Type": "+m",
+      "Description": "Played cards with Club suit give +3 Mult when scored",
+      "Image": "Joker_Imgs/80px-Gluttonous_Joker.webp"
+    },
+    {
+      "Name": "Credit Card",
+      "Rarity": "Common",
+      "Type": "+$",
+      "Description": "Go up to -$20 in debt",
+      "Image": "Joker_Imgs/80px-Credit_Card.webp"
+    },
+    {
+      "Name": "Hiker",
+      "Rarity": "Uncommon",
+      "Type": "+c",
+      "Description": "Every played card permanently gains +5 Chips when scored",
+      "Image": "Joker_Imgs/80px-Hiker.webp"
+    },
+    {
+      "Name": "Sly Joker",
+      "Rarity": "Common",
+      "Type": "+c",
+      "Description": "+50 Chips if played hand contains a Pair",
+      "Image": "Joker_Imgs/80px-Sly_Joker.webp"
+    },
+    {
+      "Name": "Wee Joker",
+      "Rarity": "Rare",
+      "Type": "+c",
+      "Description": "This Joker gains +8 Chips when each played 2 is scored (Currently +0 Chips)",
+      "Image": "Joker_Imgs/80px-Wee_Joker.webp"
+    },
+    {
+      "Name": "Cavendish",
+      "Rarity": "Common",
+      "Type": "Xm",
+      "Description": "X3 Mult, 1 in 1000 chance this card is destroyed at the end of round",
+      "Image": "Joker_Imgs/80px-Cavendish.webp"
+    },
+    {
+      "Name": "Scholar",
+      "Rarity": "Common",
+      "Type": "++",
+      "Description": "Played Aces give +20 Chips and +4 Mult when scored",
+      "Image": "Joker_Imgs/80px-Scholar.webp"
+    },
+    {
+      "Name": "Jolly Joker",
+      "Rarity": "Common",
+      "Type": "+m",
+      "Description": "+8 Mult if played hand contains a Pair",
+      "Image": "Joker_Imgs/80px-Jolly_Joker.webp"
+    },
+    {
+      "Name": "Four Fingers",
+      "Rarity": "Uncommon",
+      "Type": "!!",
+      "Description": "All Flushes and Straights can be made with 4 cards",
+      "Image": "Joker_Imgs/80px-Four_Fingers.webp"
+    },
+    {
+      "Name": "Mime",
+      "Rarity": "Uncommon",
+      "Type": "...",
+      "Description": "Retrigger all card held in hand abilities",
+      "Image": "Joker_Imgs/80px-Mime.webp"
+    },
+    {
+      "Name": "Ceremonial Dagger",
+      "Rarity": "Uncommon",
+      "Type": "+m",
+      "Description": "When Blind is selected, destroy Joker to the right and permanently add double its sell value to this Mult (Currently +0 Mult)",
+      "Image": "Joker_Imgs/80px-Ceremonial_Dagger.webp"
+    }
+  ]
+}

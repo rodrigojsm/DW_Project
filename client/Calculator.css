@@ -1,0 +1,149 @@
+body {
+    font-family: "BalatroFont", monospace;
+    overflow-x: auto;
+    overflow-y: auto;
+}
+
+
+video {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+    z-index: -1;
+}
+
+@font-face {
+    font-family: "BalatroFont";
+    src: url("../fonts/m6x11plus.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+input {
+    position: fixed;
+
+    font-family: "BalatroFont", monospace;
+    font-size: 30px;
+
+    color: white;
+    text-shadow: 3px 3px 0 #000;
+    text-align: center;
+
+    bottom: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 25px;
+}
+
+.no-pointer {
+    pointer-events: none;
+    background-color: #5f7377;
+}
+
+.Remove_Joker,
+.Add_Joker,
+.Choose_Card {
+    font-family: "BalatroFont", monospace;
+    font-size: 60px;
+    color: white;
+    text-shadow: 3px 3px 0 #000;
+    width: 71px;
+    height: 95px;
+
+    border: none;
+    border-radius: 20px;
+}
+
+.card_buttons {
+    position: fixed;
+    display: flex;
+    flex-direction: row;
+    gap: 160px;
+
+    width: fit-content;
+    bottom: 45%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.Choose_Card {
+    font-size: 25px;
+    background-color: #fda200;
+
+    width: 71px;
+    height: 95px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    border: none;
+    border-radius: 20px;
+}
+
+.Remove_Joker {
+    background-color: #fe5f55;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    position: fixed;
+    left: 10%;
+    top: 20%;
+    transform: translateX(-50%);
+}
+
+.Add_Joker {
+    background-color: #4bc292;
+
+    position: fixed;
+    left: 50%;
+    top: 20%;
+    transform: translateX(-50%);
+}
+
+.Calculate {
+    position: fixed;
+    bottom: 12.5%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background-color: #009dff;
+
+    font-family: "BalatroFont", monospace;
+    font-size: 60px;
+    color: white;
+    text-shadow: 3px 3px 0 #000;
+
+    border: none;
+    border-radius: 15px;
+}
+
+.Exit, .History {
+    position: fixed;
+    padding: 20px 80px;
+
+    font-family: "BalatroFont", monospace;
+    font-size: 60px;
+    color: white;
+    text-shadow: 3px 3px 0 #000;
+}
+
+.Exit {
+    left: 0%;
+    background-color: #fe5f55;
+}
+
+.History {
+    right: 0%;
+    background-color: #4bc292;
+}

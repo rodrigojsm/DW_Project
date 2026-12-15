@@ -1,0 +1,79 @@
+html{
+    background-color: #5f7377;
+}
+
+body {
+    font-family: "BalatroFont", monospace;
+    overflow-x: auto;
+    overflow-y: auto;
+
+    font-size: 35px;
+
+    color: white;
+    text-shadow: 3px 3px 0 #000;
+    text-align: center;
+}
+
+@font-face {
+    font-family: "BalatroFont";
+    src: url("../fonts/m6x11plus.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+.top-line,
+.bottom-line {
+    border: none;
+    height: 4px;
+    background-color: #ccc;
+    margin: 0;
+}
+
+.vl {
+    position: relative;
+    height: 200px;
+}
+
+.vl span {
+    position: absolute;
+    top: 0;
+
+    display: block;
+    height: 100%;
+    width: 4px;
+
+    background-color: #ccc;
+}
+
+.first_line {
+    left: 33.33%;
+}
+
+.second_line {
+    left: 66.66%;
+}
+
+
+.buttons {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    gap: 480px;
+    justify-content: center;
+    align-items: center;
+}
+
+.static_button,
+.dynamic_button,
+.chance_button {
+    background-color: #5f7377;
+    border: none;
+
+    font-family: "BalatroFont", monospace;
+    font-size: 60px;
+    color: white;
+    text-shadow: 3px 3px 0 #000;
+}

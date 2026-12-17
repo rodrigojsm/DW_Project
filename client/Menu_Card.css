@@ -1,0 +1,152 @@
+html {
+    background-color: #5f7377;
+}
+
+body {
+    margin: 0;
+
+    font-family: "BalatroFont", monospace;
+    overflow-x: auto;
+    overflow-y: auto;
+
+    font-size: 35px;
+
+    color: white;
+    text-shadow: 3px 3px 0 #000;
+    text-align: center;
+    
+    overflow: hidden;
+}
+
+@font-face {
+    font-family: "BalatroFont";
+    src: url("../fonts/m6x11plus.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+.top-line,
+.bottom-line {
+    border: none;
+    height: 4px;
+    background-color: #ccc;
+    margin: 0;
+}
+
+.vl {
+    position: relative;
+    height: 200px;
+    width: 100%;
+}
+
+.vl span {
+    position: absolute;
+    top: 0;
+
+    display: block;
+    height: 400%;
+    width: 4px;
+
+    background-color: #ccc;
+
+}
+
+.first_line {
+    left: 25%;
+}
+
+.second_line {
+    left: 50%;
+}
+
+.third_line {
+    left: 75%;
+}
+
+.texts {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+
+    font-size: 75px;
+
+    align-items: center;
+}
+
+button {
+    background-color: #5f7377;
+    border: none;
+
+    font-family: "BalatroFont", monospace;
+    color: white;
+    text-shadow: 3px 3px 0 #000;
+    font-size: inherit; 
+    gap: inherit;
+
+    cursor: pointer;
+
+    text-align: center;
+}
+
+.bottom-content {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+
+    margin-top: 30px;
+}
+
+.suit_buttons,
+.rank_buttons,
+.modifier_buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.suit_buttons {
+    font-size: 60px;
+    gap: 60px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-areas: "button1 button2"
+                         "button3 button4"
+                         "button5 button6"
+                         "button7 button8"
+                         "button9 button10"
+                         "button11 button12"
+                         "button13 button14";
+    column-gap: 100px;
+    row-gap: 30px;
+}
+
+
+.modifier_buttons {
+    font-size: 60px;
+}
+
+.card_button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.joker_button {
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.joker_button img {
+    display: block;
+    width: 300px;
+    height: auto;
+}

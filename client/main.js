@@ -4,8 +4,8 @@ const path = require('path')
 async function main() {
 	await app.whenReady()
 
-	let window = new BrowserWindow({ 
-		webPreferences: { preload: path.join(__dirname, 'Login.js'), contextIsolation: false },
+	let window = new BrowserWindow({
+		webPreferences: { preload: path.join(__dirname, 'App.js'), contextIsolation: false },
 		width: 1000, height: 700,
 		titleBarStyle: 'hidden',
 		titleBarOverlay: {
@@ -16,7 +16,7 @@ async function main() {
 	})
 
 	window.on('closed', () => app.quit())
-	window.loadFile('client/Login.html')
+	window.loadFile('client/App.html')
 }
 
 main()

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Balatro</title>
+        <link rel="stylesheet" href="App.css">
+    </head>
+
+    <body>
+
+        <!-- ===================== LOGIN ===================== -->
+        <section id="screen-login" class="screen">
+            <video autoplay loop playsinline>
+                <source src="../Videos/balatro-4.webm" type="video/webm">
+            </video>
+
+            <header class="viewport-header">
+                <h1>Balatro Calculator</h1>
+            </header>
+
+            <input type="text" placeholder="Username">
+            <input type="text" placeholder="Password">
+
+            <div class="button">
+                <button class="login">Login</button>
+                <button class="authenticate">Authenticate</button>
+            </div>
+        </section>
+
+        <!-- ===================== CALCULATOR ===================== -->
+        <section id="screen-calculator" class="screen" hidden>
+            <video autoplay loop playsinline>
+                <source src="../Videos/main_background.webm" type="video/webm">
+            </video>
+
+            <button class="Remove_Joker">-</button>
+            <button class="Add_Joker">+</button>
+
+            <div class="card_buttons">
+                <button class="Choose_Card">Choose
+                    a Card</button>
+                <button class="Choose_Card">Choose
+                    a Card</button>
+                <button class="Choose_Card">Choose
+                    a Card</button>
+                <button class="Choose_Card">Choose
+                    a Card</button>
+                <button class="Choose_Card">Choose
+                    a Card</button>
+            </div>
+
+            <button class="Calculate">Calculate</button>
+            <button class="History">History</button>
+            <button class="Exit">Exit</button>
+
+            <input type="text" value="Score" class="no-pointer"/>
+        </section>
+
+        <!-- ===================== CHOOSE A JOKER ===================== -->
+        <section id="screen-joker" class="screen" hidden>
+            <header class="viewport-header">
+                <h1>Choose a Joker</h1>
+            </header>
+
+            <hr class="top-line"/>
+
+            <div class="vl">
+                <span class="first_line"></span>
+                <span class="second_line"></span>
+
+                <div class="buttons">
+                    <button class="static_button">Static</button>
+                    <button class="dynamic_button">Dynamic</button>
+                    <button class="chance_button">Chance</button>
+                </div>
+            </div>
+
+            <hr class="bottom-line"/>
+        </section>
+
+        <!-- ===================== CHOOSE A CARD ===================== -->
+        <section id="screen-card" class="screen" hidden>
+            <header class="viewport-header">
+                <h1>Choose Card</h1>
+            </header>
+
+            <hr class="top-line"/>
+
+            <div class="vl">
+                <span class="first_line"></span>
+                <span class="second_line"></span>
+                <span class="third_line"></span>
+
+                <div class="texts">
+                    <p>Suits</p>
+                    <p>Ranks</p>
+                    <p>Modifier</p>
+                    <p>Card</p>
+                </div>
+            </div>
+
+            <hr class="bottom-line"/>
+
+            <div class="bottom-content">
+                <div class="suit_buttons">
+                    <button class="spades_button">Spades</button>
+                    <button class="hearts_button">Hearts</button>
+                    <button class="clubs_button">Clubs</button>
+                    <button class="diamond_button">Diamonds</button>
+                </div>
+
+                <div class="rank_buttons">
+                    <div class="grid-container">
+                        <button class="aces_button">Aces</button>
+                        <button class="kings_button">Kings</button>
+                        <button class="queens_button">Queens</button>
+                        <button class="jacks_button">Jacks</button>
+                        <button class="10s_button">10s</button>
+                        <button class="9s_button">9s</button>
+                        <button class="8s_button">8s</button>
+                        <button class="7s_button">7s</button>
+                        <button class="6s_button">6s</button>
+                        <button class="5s_button">5s</button>
+                        <button class="4s_button">4s</button>
+                        <button class="3s_button">3s</button>
+                        <button class="2s_button">2s</button>
+                    </div>
+                </div>
+
+                <div class="modifier_buttons">
+                    <div class="grid-container">
+                        <button class="none_button">None</button>
+                        <button class="bonus_button">Bonus</button>
+                        <button class="mult_button">Mult</button>
+                        <button class="wild_button">Wild</button>
+                        <button class="glass_button">Glass</button>
+                        <button class="steel_button">Steel</button>
+                        <button class="stone_button">Stone</button>
+                        <button class="gold_button">Gold</button>
+                        <button class="lucky_button">Lucky</button>
+                    </div>
+                </div>
+
+                <div class="card_button">
+                    <button class="joker_button">
+                        <img src="../Joker_Imgs/80px-Cavendish.webp" alt="Cavendish">
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- App.js is loaded as the Electron preload script (see main.js), so no <script> tag is needed. -->
+    </body>
+</html>

@@ -1,0 +1,536 @@
+
+@font-face {
+    font-family: "BalatroFont";
+    src: url("../fonts/m6x11plus.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    margin: 0;
+    font-family: "BalatroFont", monospace;
+}
+
+.screen[hidden] {
+    display: none;
+}
+
+
+/* =====================================================================
+   LOGIN 
+   ===================================================================== */
+#screen-login {
+    padding: 8px;
+    font-family: "BalatroFont", monospace;
+    overflow-x: auto;
+    overflow-y: auto;
+
+    & video {
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+        display: block;
+        z-index: -1;
+    }
+
+    .viewport-header {
+        font-family: "BalatroFont", monospace;
+        font-size: 2vw;
+        color: white;
+
+        text-shadow: 4px 4px 0 #000;
+
+        text-align: center;
+        letter-spacing: 2px;
+    }
+
+    .button {
+        position: fixed;
+        bottom: 15%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+
+        display: flex;
+        gap: 40px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login,
+    .authenticate {
+        font-family: "BalatroFont", monospace;
+        font-size: 30px;
+
+        color: white;
+        text-shadow: 3px 3px 0 #000;
+
+        padding: 24px 64px;
+
+        border: none;
+        border-radius: 10px;
+
+        cursor: pointer;
+
+        position: static;
+    }
+
+    .login {
+        background-color: #009dff;
+    }
+
+    .authenticate {
+        background-color: #4BC292;
+    }
+
+    & input[type="text"] {
+        width: 100%;
+        max-width: 400px;
+        padding: 10px 12px;
+
+        border: 4px solid #000000;
+        border-radius: 8px;
+        font-family: sans-serif;
+        font-size: 32px;
+        box-sizing: border-box;
+
+        display: block;
+        margin: 150px auto 100px auto;
+    }
+}
+
+
+/* =====================================================================
+   CALCULATOR
+   ===================================================================== */
+#screen-calculator {
+    padding: 8px; 
+    font-family: "BalatroFont", monospace;
+    overflow-x: auto;
+    overflow-y: auto;
+
+    & video {
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+        display: block;
+        z-index: -1;
+    }
+
+    & input {
+        position: fixed;
+
+        font-family: "BalatroFont", monospace;
+        font-size: 30px;
+
+        color: white;
+        text-shadow: 3px 3px 0 #000;
+        text-align: center;
+
+        bottom: 25%;
+        left: 50%;
+        transform: translateX(-50%);
+
+        padding: 25px;
+    }
+
+    .no-pointer {
+        pointer-events: none;
+        background-color: #5f7377;
+    }
+
+    .Remove_Joker,
+    .Add_Joker,
+    .Choose_Card {
+        font-family: "BalatroFont", monospace;
+        font-size: 60px;
+        color: white;
+        text-shadow: 3px 3px 0 #000;
+        width: 71px;
+        height: 95px;
+
+        border: none;
+        border-radius: 20px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0;
+        line-height: 1;
+    }
+
+    .card_buttons {
+        position: fixed;
+        display: flex;
+        flex-direction: row;
+        gap: 160px;
+
+        width: fit-content;
+        bottom: 45%;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .Choose_Card {
+        font-size: 25px;
+        background-color: #fda200;
+
+        width: 71px;
+        height: 95px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+
+        border: none;
+        border-radius: 20px;
+    }
+
+    .joker_row {
+        position: fixed;
+        top: 15%;
+        left: 50%;
+        transform: translateX(-50%);
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .joker_slots {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 150px;
+    }
+
+    .joker_slots img {
+        width: 100px;
+        height: auto;
+        display: block;
+    }
+
+    .Remove_Joker {
+        background-color: #fe5f55;
+    }
+
+    .Add_Joker {
+        background-color: #4bc292;
+    }
+
+    .Calculate {
+        position: fixed;
+        bottom: 12.5%;
+        left: 50%;
+        transform: translateX(-50%);
+
+        background-color: #009dff;
+
+        font-family: "BalatroFont", monospace;
+        font-size: 60px;
+        color: white;
+        text-shadow: 3px 3px 0 #000;
+
+        border: none;
+        border-radius: 15px;
+    }
+
+    .Exit,
+    .History {
+        position: fixed;
+        padding: 20px 80px;
+
+        font-family: "BalatroFont", monospace;
+        font-size: 60px;
+        color: white;
+        text-shadow: 3px 3px 0 #000;
+    }
+
+    .Exit {
+        left: 0%;
+        background-color: #fe5f55;
+    }
+
+    .History {
+        right: 0%;
+        background-color: #4bc292;
+    }
+
+    .Choose_Card img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 10px;
+    }
+}
+
+
+/* =====================================================================
+   CHOOSE A JOKER 
+   ===================================================================== */
+#screen-joker {
+    min-height: 100vh;
+    background-color: #5f7377;
+
+    font-family: "BalatroFont", monospace;
+    font-size: 35px;
+
+    color: white;
+    text-shadow: 3px 3px 0 #000;
+    text-align: center;
+
+    overflow-x: auto;
+    overflow-y: auto;
+
+    .top-line,
+    .bottom-line {
+        border: none;
+        height: 4px;
+        background-color: #ccc;
+        margin: 0;
+    }
+
+    .vl {
+        position: relative;
+        height: 200px;
+        width: 100%;
+    }
+
+    .vl span {
+        position: absolute;
+        top: 0;
+
+        display: block;
+        height: 100%;
+        width: 4px;
+
+        background-color: #ccc;
+    }
+
+    .first_line {
+        left: 33.33%;
+    }
+
+    .second_line {
+        left: 66.66%;
+    }
+
+    .buttons {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+        display: flex;
+        gap: 480px;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .static_button,
+    .dynamic_button,
+    .chance_button {
+        background-color: #5f7377;
+        border: none;
+
+        font-family: "BalatroFont", monospace;
+        font-size: 60px;
+        color: white;
+        text-shadow: 3px 3px 0 #000;
+    }
+
+    .joker_list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        padding: 30px;
+    }
+
+    .joker_list button {
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+    }
+
+    .joker_list img {
+        width: 142px;
+        height: auto;
+        display: block;
+    }
+
+}
+
+
+/* =====================================================================
+   CHOOSE A CARD
+   ===================================================================== */
+#screen-card {
+    height: 100vh;
+    background-color: #5f7377;
+
+    font-family: "BalatroFont", monospace;
+    font-size: 35px;
+
+    color: white;
+    text-shadow: 3px 3px 0 #000;
+    text-align: center;
+
+    overflow: hidden;
+
+    .top-line,
+    .bottom-line {
+        border: none;
+        height: 4px;
+        background-color: #ccc;
+        margin: 0;
+    }
+
+    .vl {
+        position: relative;
+        height: 200px;
+        width: 100%;
+    }
+
+    .vl span {
+        position: absolute;
+        top: 0;
+
+        display: block;
+        height: 400%;
+        width: 4px;
+
+        background-color: #ccc;
+    }
+
+    .first_line {
+        left: 25%;
+    }
+
+    .second_line {
+        left: 50%;
+    }
+
+    .third_line {
+        left: 75%;
+    }
+
+    .texts {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        width: 100%;
+
+        font-size: 75px;
+
+        align-items: center;
+    }
+
+    & button {
+        background-color: #5f7377;
+        border: none;
+
+        font-family: "BalatroFont", monospace;
+        color: white;
+        text-shadow: 3px 3px 0 #000;
+        font-size: inherit;
+        gap: inherit;
+
+        cursor: pointer;
+
+        text-align: center;
+    }
+
+    & button:hover,
+    & button.selected {
+        outline: 3px solid #ccc;
+        border-radius: 10px;
+    }
+
+    & button.card_result:hover {
+        outline: none;
+    }
+
+    .bottom-content {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        width: 100%;
+
+        margin-top: 30px;
+    }
+
+    .suit_buttons,
+    .rank_buttons,
+    .modifier_buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .suit_buttons {
+        font-size: 60px;
+        gap: 60px;
+    }
+
+    .grid-container {
+        display: grid;
+        grid-template-areas: "button1 button2"
+                             "button3 button4"
+                             "button5 button6"
+                             "button7 button8"
+                             "button9 button10"
+                             "button11 button12"
+                             "button13 button14";
+        column-gap: 100px;
+        row-gap: 30px;
+    }
+
+    .modifier_buttons {
+        font-size: 60px;
+    }
+
+    .card_button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card_list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+
+    .card_list button {
+        background: none;
+        padding: 0;
+        outline: none;
+    }
+
+    .card_list img {
+        display: block;
+        width: 120px;
+        height: auto;
+    }
+}

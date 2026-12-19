@@ -1,0 +1,11 @@
+{
+    "Cards": [
+    {                                
+        "cardRank": "Aces",
+        "cardSuit": "Spades",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "Ace_of_Spades"
+    }
+    ]
+}

@@ -1,0 +1,98 @@
+use calculatorDatabase
+
+db.Users.insertMany([
+    {
+        "username": "Example1",
+        "password": "Pass1",
+        "email": "example@email.com",
+        "pastRounds": [
+            {
+                "jokers":[
+                    {
+                        "jokerName": "Joker",
+                        "edition": "normal",
+                        "inputs":[]
+                    }
+                ],
+                "handLevel": 2,
+                "handType": "straight",
+                "hand": [
+                    {
+                        "cardRank": "A",
+                        "cardSuit": "Spade",
+                        "cardEnhancement": "Bonus",
+                        "cardSeal": "None",
+                    },
+                    {
+                        "cardRank": "K",
+                        "cardSuit": "Heart",
+                        "cardEnhancement": "None",
+                        "cardSeal": "Blue",
+                    },
+                    {
+                        "cardRank": "Q",
+                        "cardSuit": "Spade",
+                        "cardEnhancement": "Steel",
+                        "cardSeal": "Purple",
+                    },
+                    {
+                        "cardRank": "J",
+                        "cardSuit": "Rod",
+                        "cardEnhancement": "Gold",
+                        "cardSeal": "Gold",
+                    },
+                    {
+                        "cardRank": "10",
+                        "cardSuit": "Diamonds",
+                        "cardEnhancement": "Mult",
+                        "cardSeal": "Red",
+                    },
+                ],
+                "blind": "none"
+            }
+        ],
+    },
+])
+
+db.Jokers.insertMany([
+    {
+        "name": "Jolly Joker",
+        "description": "+8 mult if played hand contains a Pair",
+        "type": "Dynamic",
+        "triggers": [
+            {
+                "triggerName": "checkPair",
+                "triggerType": "Action",
+                "triggerScript": "if (hand.contains(\"Pair\")) {*add8Mult*}"
+            },
+        ],
+        "effects": [
+            {
+                "effectName": "add8Mult",
+                "effectScript": "mult += 8",
+            }
+        ],
+        "base_value": 5,
+        "rarity": "common"
+    },
+    {
+        "name": "Joker",
+        "description": "+4 mult",
+        "type": "Static",
+        "triggers": [
+            {
+                "triggerName": "PassCheck",
+                "triggerType": "Action",
+                "triggerScript": "if (True) {*add4Mult*}"
+            },
+        ],
+        "effects": [
+            {
+                "effectName": "add4Mult",
+                "effectScript": "mult += 8",
+            }
+        ],
+        "base_value": 4,
+        "rarity": "common"
+    },
+])

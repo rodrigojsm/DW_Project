@@ -3,6 +3,8 @@ html{
 }
 
 body {
+    margin: 0;
+
     font-family: "BalatroFont", monospace;
     overflow-x: auto;
     overflow-y: auto;
@@ -32,6 +34,7 @@ body {
 .vl {
     position: relative;
     height: 200px;
+    width: 100%;
 }
 
 .vl span {
@@ -64,6 +67,7 @@ body {
     gap: 480px;
     justify-content: center;
     align-items: center;
+    cursor: pointer;
 }
 
 .static_button,

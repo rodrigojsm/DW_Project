@@ -113,34 +113,34 @@ const CARD_RANK = {
     '2': 2,
 }
 
-function calculateAll(jokers, hand, handType, handLevel, blind){
+export function calculateAll(jokers, hand, handType, handLevel, blind){
     let chips = 0
     let mult = 0
-    let result = {}
+    let functionResult = {}
+    let finalResult = {
+        chips: 0,
+        mult: 0,
+        score: 0
+    }
 
-    result = calculateHand(jokers, hand, handType, handLevel, blind)
-    chips = result.chips
-    mult = result.mult
+    functionResult = calculateHand(jokers, hand, handType, handLevel, blind)
+    chips = functionResult.chips
+    mult = functionResult.mult
 
-    result = calculateJokers(jokers, hand, handType, handLevel, blind, chips, mult, "Action")
-    chips = result.chips
-    mult = result.mult
-    console.log("chips: ", chips)
-    console.log("mult: ", mult)
+    functionResult = calculateJokers(jokers, hand, handType, handLevel, blind, chips, mult, "Action")
+    finalResult.chips = functionResult.chips
+    finalResult.mult = functionResult.mult
+    finalResult.score = finalResult.chips * finalResult.mult
 
-    return chips * mult
+    return finalResult
 }
 
 function calculateHand(jokers, hand, handType, handLevel, blind){
-    let chips = HAND_BOOK[handType].baseChips + HAND_BOOK[handType].levelUpChips * handLevel
-    let mult = HAND_BOOK[handType].baseMult + HAND_BOOK[handType].levelUpMult * handLevel
+    let chips = HAND_BOOK[handType].baseChips + HAND_BOOK[handType].levelUpChips * (handLevel-1)
+    let mult = HAND_BOOK[handType].baseMult + HAND_BOOK[handType].levelUpMult * (handLevel-1)
     let result = {}
-    // console.log("chips: ", chips)
-    // console.log("mult: ", mult)
-    
-    for (card of hand.handCards){
-        // console.log(card)
-        // console.log("card rank: ", card.cardRank)
+    // console.log(hand)
+    for (let card of hand.handCards){
         if (card.cardRank === 'A') {
             chips += 11
         } else if ('KQJ'.includes(card.cardRank)) {
@@ -148,13 +148,9 @@ function calculateHand(jokers, hand, handType, handLevel, blind){
         } else {
             chips += Number(card.cardRank)
         }
-        // console.log("chips1: ", chips)
-        // console.log("mult1: ", mult)
         result = calculateJokers(jokers, {handCards:[card]}, handType, handLevel, blind, chips, mult, "Listener")
         chips = result.chips
         mult = result.mult
-        // console.log("chips2: ", chips)
-        // console.log("mult2: ", mult)
     }
 
     return {chips, mult}
@@ -163,9 +159,7 @@ function calculateHand(jokers, hand, handType, handLevel, blind){
 function calculateJokers(jokers, hand, handType, handLevel, blind, chips, mult, expectedAction){
     let result = {}
 
-    // console.log(jokers)
-    for (joker of jokers){
-        // console.log(joker)
+    for (let joker of jokers){
         result = executeJoker(joker, hand, handType, handLevel, blind, chips, mult, expectedAction)
         chips = result.chips
         mult = result.mult
@@ -178,16 +172,15 @@ function executeJoker(joker, hand, handType, handLevel, blind, chips, mult, expe
     let modifiedTriggersJoker = joker
     const jokerEffects = joker.effects
     let toExecuteCode = ""
-    for (trigger of modifiedTriggersJoker.triggers){
+    for (let trigger of modifiedTriggersJoker.triggers){
         if (trigger.triggerType === expectedAction){
-            // console.log(trigger.triggerScript)
-            for (effect of jokerEffects) {
+            for (let effect of jokerEffects) {
                 if (trigger.triggerScript.includes('*'+effect.effectName+'*')){
                     toExecuteCode = trigger.triggerScript.replace('*'+effect.effectName+'*', effect.effectScript)
-                    // console.log(toExecuteCode)
                     eval(toExecuteCode)
                 }
             }
+
         }
     }
     return {chips, mult};
@@ -215,13 +208,13 @@ function handContains(hand, handType){
         'Diamonds': 0,
         'Heart': 0,
     }
-    for (card of hand.handCards){
+    for (let card of hand.handCards){
         rankCounter[card.cardRank] += 1
         suitCounter[card.cardSuit] += 1
     }
     switch (handType) {
         case "Pair":
-            for (rankNum in rankCounter) {
+            for (let rankNum in rankCounter) {
                 if (rankCounter[rankNum] >= 2){
                     return true
                 }
@@ -229,7 +222,7 @@ function handContains(hand, handType){
             return false
         case "Two_Pair":
             let previousPair = false
-            for (rankNum in rankCounter) {
+            for (let rankNum in rankCounter) {
                 if (rankCounter[rankNum] >= 2){
                     if (previousPair) {
                         return true
@@ -241,7 +234,7 @@ function handContains(hand, handType){
             }
             return false
         case "Three_of_a_Kind":
-            for (rankNum in rankCounter) {
+            for (let rankNum in rankCounter) {
                 if (rankCounter[rankNum] >= 3){
                     return true
                 }
@@ -249,7 +242,7 @@ function handContains(hand, handType){
             return false
         case "Straight":
             let handCounter = 0
-            for (rankNum in rankCounter) {
+            for (let rankNum in rankCounter) {
                 if (rankCounter[rankNum] > 0){
                     handCounter += 1
                     if (handCounter >= 5){
@@ -261,7 +254,7 @@ function handContains(hand, handType){
             }
             return false
         case "Flush":
-            for (suit in suitCounter){
+            for (let suit in suitCounter){
                 if (suitCounter[suit] >= 5){
                     return true
                 }
@@ -270,7 +263,7 @@ function handContains(hand, handType){
         case "Full_House":
             let pairFind = false
             let tripleFind = false
-            for (rankNum in rankCounter) {
+            for (let rankNum in rankCounter) {
                 if (rankCounter[rankNum] >= 3){
                     if (pairFind) {
                         return true
@@ -289,7 +282,7 @@ function handContains(hand, handType){
             }
             return false
         case "Four_of_a_Kind":
-            for (rankNum in rankCounter) {
+            for (let rankNum in rankCounter) {
                 if (rankCounter[rankNum] >= 4){
                     return true
                 }
@@ -297,11 +290,11 @@ function handContains(hand, handType){
             return false
         case "Straight_Flush":
             let straightCounter = 0
-            for (rankNum in rankCounter) {
+            for (let rankNum in rankCounter) {
                 if (rankCounter[rankNum] > 0){
                     straightCounter += 1
                     if (straightCounter >= 5){
-                        for (suit in suitCounter){
+                        for (let suit in suitCounter){
                             if (suitCounter[suit] >= 5){
                                 return true
                             }
@@ -314,7 +307,7 @@ function handContains(hand, handType){
             }
             return false
         case "Five_of_a_Kind":
-            for (rankNum in rankCounter) {
+            for (let rankNum in rankCounter) {
                 if (rankCounter[rankNum] >= 5){
                     return true
                 }
@@ -323,10 +316,10 @@ function handContains(hand, handType){
         case "Flush_House":
             let housePairFind = false
             let houseTripleFind = false
-            for (rankNum in rankCounter) {
+            for (let rankNum in rankCounter) {
                 if (rankCounter[rankNum] >= 3){
                     if (housePairFind) {
-                        for (suit in suitCounter){
+                        for (let suit in suitCounter){
                             if (suitCounter[suit] >= 5){
                                 return true
                             }
@@ -338,7 +331,7 @@ function handContains(hand, handType){
                     }
                 } else if (rankCounter[rankNum] >= 2){
                     if (houseTripleFind) {
-                        for (suit in suitCounter){
+                        for (let suit in suitCounter){
                             if (suitCounter[suit] >= 5){
                                 return true
                             }
@@ -401,7 +394,7 @@ function handContains(hand, handType){
 // }
 
 function handContainsRank(hand, rank){
-    for (card of hand.handCards){
+    for (let card of hand.handCards){
         if (card.cardRank == rank){
             return true
         }
@@ -418,7 +411,7 @@ function handContainsSuit(hand, suit){
     return false
 }
 
-exampleHand = {
+const exampleHand = {
     handCards: [
         {
             "cardRank": "A",
@@ -453,7 +446,7 @@ exampleHand = {
     ],
 }
 
-exampleJoker = {
+const exampleJoker = {
     name: "example Joker",
     triggers: [
         {
@@ -493,4 +486,4 @@ exampleJoker = {
 // console.log(executeJoker(exampleJoker,exampleHand,3,4,5,0,0, "Listener"))
 // console.log(drawACard(exampleHand.handCards, 4))
 // console.log(handContains(exampleHand, 'Straight_Flush'))
-console.log(calculateAll([exampleJoker], exampleHand, "Pair", 3, "Normal"))
+// console.log(calculateAll([exampleJoker], exampleHand, "Pair", 3, "Normal"))

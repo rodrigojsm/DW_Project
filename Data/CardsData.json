@@ -6,6 +6,27 @@
         "cardEnhancement": "None",
         "cardSeal": "None",
         "cardImage": "Ace_of_Spades"
+    },
+    {                                
+        "cardRank": "Aces",
+        "cardSuit": "Hearts",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "Ace_of_Hearts"
+    },
+    {                                
+        "cardRank": "Aces",
+        "cardSuit": "Clubs",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "Ace_of_Clubs"
+    },
+    {                                
+        "cardRank": "Aces",
+        "cardSuit": "Diamonds",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "Ace_of_Diamonds"
     }
     ]
 }

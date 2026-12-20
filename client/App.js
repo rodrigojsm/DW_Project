@@ -63,7 +63,8 @@ async function startup() {
 		selectedJokers.pop()
 		renderSelectedJokers()
 	})
-	// TODO: History and Calculate
+	
+	on('#screen-calculator .Calculate', calculate)
 
 	document.querySelectorAll('#screen-calculator .Choose_Card').forEach((btn, i) => {
 		btn.addEventListener('click', () => {
@@ -229,4 +230,28 @@ function renderSelectedCards() {
 			btn.textContent = 'Choose a Card'
 		}
 	})
+}
+
+// ---------- Calculate ----------
+async function calculate() {
+	const scoreBox = document.querySelector('#screen-calculator input.no-pointer')
+	const cards = selectedCards.filter(Boolean)
+
+	if (cards.length === 0) {
+		scoreBox.value = 'No cards'
+		return
+	}
+
+	try {
+		const result = await ipcRenderer.invoke('calculate', {
+			cards,                    // the card objects chosen from the database
+			jokerNames: selectedJokers,
+			handLevel: 1,
+			blind: 'Normal'
+		})
+		scoreBox.value = result.score
+	} catch (err) {
+		console.error('calculate failed:', err)
+		scoreBox.value = 'Error'
+	}
 }

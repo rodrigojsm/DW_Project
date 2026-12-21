@@ -4,5 +4,8 @@
   "main": "client/main.js",
   "scripts": {
     "start": "electron ."
+  },
+  "dependencies": {
+    "electron": "^45.8.2"
   }
 }

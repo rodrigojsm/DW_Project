@@ -1,3 +1,4 @@
+import { addRecord } from './databaseManagement.js'
 
 const HAND_BOOK = {
     "High_Card": {
@@ -113,7 +114,7 @@ const CARD_RANK = {
     '2': 2,
 }
 
-export function calculateAll(jokers, hand, handType, handLevel, blind){
+export function calculateAll(jokers, hand, handType, handLevel, blind, userToUpdate){
     let chips = 0
     let mult = 0
     let functionResult = {}
@@ -132,6 +133,8 @@ export function calculateAll(jokers, hand, handType, handLevel, blind){
     finalResult.mult = functionResult.mult
     finalResult.score = finalResult.chips * finalResult.mult
 
+    // db.AddUser()
+    createRecord(jokers, hand, handType, handLevel, blind, userToUpdate)
     return finalResult
 }
 
@@ -409,6 +412,24 @@ function handContainsSuit(hand, suit){
         }
     }
     return false
+}
+
+function createRecord(recordJokers, recordHand, recordHandType, recordHandLevel, recordBlind, userToUpdate){
+    let record = {
+        jokers: [],
+        hand: recordHand.handCards,
+        handType: recordHandType,
+        handLevel: recordHandLevel,
+        blind: recordBlind
+    }
+    for (const joker of recordJokers){
+        record.jokers.push({
+            name: joker.name,
+            edition: joker.edition,
+            inputs: joker.input,
+        })
+    }
+    addRecord(record, userToUpdate)
 }
 
 const exampleHand = {

@@ -71,24 +71,31 @@ const exampleJoker = {
             effectScript: 'chips += 50',
         }
     ],
+    edition: 'Normal',
+    inputs: []
 }
 
 async function main(){
     // Test Calculations
     const requestBodyCalc = {
         method: 'POST',
-        body: JSON.stringify({hand: exampleHand, jokers: [exampleJoker], handType: 'Pair', handLevel: 4, blind: 'Normal'}),
+        body: JSON.stringify({hand: exampleHand, jokers: [exampleJoker], handType: 'Pair', handLevel: 4, blind: 'Normal', userToUpdate: 'Example1'}),
         headers: { 'Content-Type': 'application/json'}
     }
     testAPI('http://localhost:3000/calculations', requestBodyCalc)
 
     // Test Database Extraction
     const requestBodyDtbs = {
-        method: 'POST',
-        body: JSON.stringify({hand: exampleHand, jokers: [exampleJoker], handType: 'Pair', handLevel: 4, blind: 'Normal'}),
+        method: 'GET',
         headers: { 'Content-Type': 'application/json'}
     }
     testAPI('http://localhost:3000/database/jokers', requestBodyDtbs)
+    
+    testAPI('http://localhost:3000/database/joker/Joker', requestBodyDtbs)
+    
+    testAPI('http://localhost:3000/database/user/Example1/Pass1', requestBodyDtbs)
+    
+    testAPI('http://localhost:3000/database/user/Example1/Pass2', requestBodyDtbs)
 }
 
 async function testAPI(APIToTest, requestBody){
@@ -96,6 +103,7 @@ async function testAPI(APIToTest, requestBody){
     let resultExtracted = await result.body.values().next()
     let resultStr = String.fromCharCode(...resultExtracted.value)
     let resultJSON = JSON.parse(resultStr)
+    console.log(APIToTest +' result:')
     console.log(resultJSON)
 }
 

@@ -55,6 +55,314 @@
         "cardEnhancement": "None",
         "cardSeal": "None",
         "cardImage": "King_of_Diamonds"
+    },
+    {                                
+        "cardRank": "Queens",
+        "cardSuit": "Spades",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "Queen_of_Spades"
+    },
+    {                                
+        "cardRank": "Queens",
+        "cardSuit": "Hearts",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "Queen_of_Hearts"
+    },
+    {                                
+        "cardRank": "Queens",
+        "cardSuit": "Clubs",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "Queen_of_Clubs"
+    },
+    {                                
+        "cardRank": "Queens",
+        "cardSuit": "Diamonds",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "Queen_of_Diamonds"
+    },
+    {                                
+        "cardRank": "Jacks",
+        "cardSuit": "Spades",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "Jack_of_Spades"
+    },
+    {                                
+        "cardRank": "Jacks",
+        "cardSuit": "Hearts",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "Jack_of_Hearts"
+    },
+    {                                
+        "cardRank": "Jacks",
+        "cardSuit": "Clubs",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "Jack_of_Clubs"
+    },
+    {                                
+        "cardRank": "Jacks",
+        "cardSuit": "Diamonds",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "Jack_of_Diamonds"
+    },
+    {                                
+        "cardRank": "10s",
+        "cardSuit": "Spades",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "10_of_Spades"
+    },
+    {                                
+        "cardRank": "10s",
+        "cardSuit": "Hearts",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "10_of_Hearts"
+    },
+    {                                
+        "cardRank": "10s",
+        "cardSuit": "Clubs",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "10_of_Clubs"
+    },
+    {                                
+        "cardRank": "10s",
+        "cardSuit": "Diamonds",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "10_of_Diamonds"
+    },
+    {                                
+        "cardRank": "9s",
+        "cardSuit": "Spades",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "9_of_Spades"
+    },
+    {                                
+        "cardRank": "9s",
+        "cardSuit": "Hearts",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "9_of_Hearts"
+    },
+    {                                
+        "cardRank": "9s",
+        "cardSuit": "Clubs",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "9_of_Clubs"
+    },
+    {                                
+        "cardRank": "9s",
+        "cardSuit": "Diamonds",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "9_of_Diamonds"
+    },
+    {                                
+        "cardRank": "8s",
+        "cardSuit": "Spades",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "8_of_Spades"
+    },
+    {                                
+        "cardRank": "8s",
+        "cardSuit": "Hearts",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "8_of_Hearts"
+    },
+    {                                
+        "cardRank": "8s",
+        "cardSuit": "Clubs",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "8_of_Clubs"
+    },
+    {                                
+        "cardRank": "8s",
+        "cardSuit": "Diamonds",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "8_of_Diamonds"
+    },
+    {                                
+        "cardRank": "7s",
+        "cardSuit": "Spades",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "7_of_Spades"
+    },
+    {                                
+        "cardRank": "7s",
+        "cardSuit": "Hearts",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "7_of_Hearts"
+    },
+    {                                
+        "cardRank": "7s",
+        "cardSuit": "Clubs",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "7_of_Clubs"
+    },
+    {                                
+        "cardRank": "7s",
+        "cardSuit": "Diamonds",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "7_of_Diamonds"
+    },
+    {                                
+        "cardRank": "6s",
+        "cardSuit": "Spades",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "6_of_Spades"
+    },
+    {                                
+        "cardRank": "6s",
+        "cardSuit": "Hearts",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "6_of_Hearts"
+    },
+    {                                
+        "cardRank": "6s",
+        "cardSuit": "Clubs",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "6_of_Clubs"
+    },
+    {                                
+        "cardRank": "6s",
+        "cardSuit": "Diamonds",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "6_of_Diamonds"
+    },
+    {                                
+        "cardRank": "5s",
+        "cardSuit": "Spades",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "5_of_Spades"
+    },
+    {                                
+        "cardRank": "5s",
+        "cardSuit": "Hearts",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "5_of_Hearts"
+    },
+    {                                
+        "cardRank": "5s",
+        "cardSuit": "Clubs",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "5_of_Clubs"
+    },
+    {                                
+        "cardRank": "5s",
+        "cardSuit": "Diamonds",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "5_of_Diamonds"
+    },
+    {                                
+        "cardRank": "4s",
+        "cardSuit": "Spades",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "4_of_Spades"
+    },
+    {                                
+        "cardRank": "4s",
+        "cardSuit": "Hearts",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "4_of_Hearts"
+    },
+    {                                
+        "cardRank": "4s",
+        "cardSuit": "Clubs",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "4_of_Clubs"
+    },
+    {                                
+        "cardRank": "4s",
+        "cardSuit": "Diamonds",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "4_of_Diamonds"
+    },
+    {                                
+        "cardRank": "3s",
+        "cardSuit": "Spades",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "3_of_Spades"
+    },
+    {                                
+        "cardRank": "3s",
+        "cardSuit": "Hearts",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "3_of_Hearts"
+    },
+    {                                
+        "cardRank": "3s",
+        "cardSuit": "Clubs",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "3_of_Clubs"
+    },
+    {                                
+        "cardRank": "3s",
+        "cardSuit": "Diamonds",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "3_of_Diamonds"
+    },
+    {                                
+        "cardRank": "2s",
+        "cardSuit": "Spades",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "2_of_Spades"
+    },
+    {                                
+        "cardRank": "2s",
+        "cardSuit": "Hearts",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "2_of_Hearts"
+    },
+    {                                
+        "cardRank": "2s",
+        "cardSuit": "Clubs",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "2_of_Clubs"
+    },
+    {                                
+        "cardRank": "2s",
+        "cardSuit": "Diamonds",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "2_of_Diamonds"
     }
     ]
 }

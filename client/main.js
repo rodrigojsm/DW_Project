@@ -110,7 +110,7 @@ async function main() {
 
     let window = new BrowserWindow({
         webPreferences: { preload: path.join(__dirname, 'App.js'), contextIsolation: false },
-        width: 1000, height: 700
+        minWidth: 1280, minHeight: 720
     })
 
 

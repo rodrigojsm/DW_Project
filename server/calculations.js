@@ -128,12 +128,22 @@ function sanitizeHand(hand){
     return hand
 }
 
+function scoringCards(hand, handType){
+    if (handType === 'High_Card') {
+        return [hand.reduce((best, card) => RANK_VALUE[card.cardRank] > RANK_VALUE[best.cardRank] ? card : best)]
+    }
+    if (['Pair', 'Two_Pair', 'Three_of_a_Kind', 'Four_of_a_Kind'].includes(handType)) {
+        return hand.filter(card => hand.filter(other => other.cardRank === card.cardRank).length > 1)
+    }
+    return hand
+}
+
 function calculateHand(jokers, hand, handType, handLevel, blind){
     let chips = HAND_BOOK[handType].baseChips + HAND_BOOK[handType].levelUpChips * (handLevel-1)
     let mult = HAND_BOOK[handType].baseMult + HAND_BOOK[handType].levelUpMult * (handLevel-1)
     let result = {}
     // console.log(hand)
-    for (let card of hand){
+    for (let card of scoringCards(hand, handType)){
         if (card.cardRank === 'A') {
             chips += 11
         } else if ('KQJ'.includes(card.cardRank)) {

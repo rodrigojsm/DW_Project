@@ -89,7 +89,7 @@ db.Jokers.insertMany([
         "effects": [
             {
                 "effectName": "add4Mult",
-                "effectScript": "mult += 8",
+                "effectScript": "mult += 4",
             }
         ],
         "base_value": 4,
@@ -134,5 +134,25 @@ db.Jokers.insertMany([
         ],
         "base_value": 5,
         "rarity": "uncommon"
+    },
+    {
+        "name": "Odd Todd",
+        "description": "Played cards with odd rank give +31 Chips when scored (A, 9, 7, 5, 3)",
+        "type": "Static",
+        "triggers": [
+            {
+                "triggerName": "addChipIfOdd",
+                "triggerType": "Listener",
+                "triggerScript": "if (['A','9','7','5','3'].some(rank => handContainsRank(hand, rank))) {*add31Chips*}"
+            },
+        ],
+        "effects": [
+            {
+                "effectName": "add31Chips",
+                "effectScript": "chips += 31",
+            }
+        ],
+        "base_value": 5,
+        "rarity": "common"
     }
 ])

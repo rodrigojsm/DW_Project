@@ -21,8 +21,6 @@ const GENERIC_REQUEST_BODY_DB = {
 	headers: { 'Content-Type': 'application/json'}
 }
 
-let currentLoggedInUser = ''
-
 async function callServer(url, requestBody){
 	let result = await fetch(url, requestBody)
     let resultExtracted = await result.body.values().next()
@@ -35,7 +33,6 @@ ipcMain.handle('check-login', async (event, username, password) => {
     try {
 		let serverResult = await callServer(SERVER_ACCESS+'database/user/'+username+'/'+password, GENERIC_REQUEST_BODY_DB)
 		if (await serverResult.user != null){
-			currentLoggedInUser = await serverResult.user.username
 			return serverResult.authenticated
 		}
 		return false
@@ -84,12 +81,12 @@ ipcMain.handle('get-jokers', async (event, type) => {
 
 // // ---------- Calculate ----------
 
-ipcMain.handle('calculate', async (event, { givenCards, givenJokerNames, givenHandLevel, givenBlind }) => {
+ipcMain.handle('calculate', async (event, { givenCards, givenJokerNames, givenHandLevel, givenBlind, givenUserToUpdate }) => {
     try {
 
 		const calculationsRequestBody = {
 			method: 'POST',
-			body: JSON.stringify({hand: givenCards, jokersNames: givenJokerNames, handLevel: givenHandLevel, blind: givenBlind, userToUpdate: 'Example1'}),
+			body: JSON.stringify({hand: givenCards, jokersNames: givenJokerNames, handLevel: givenHandLevel, blind: givenBlind, userToUpdate: givenUserToUpdate}),
 			headers: { 'Content-Type': 'application/json'}
 		}
 		

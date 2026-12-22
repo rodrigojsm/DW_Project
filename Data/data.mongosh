@@ -76,6 +76,26 @@ db.Jokers.insertMany([
         "rarity": "common"
     },
     {
+        "name": "Lusty Joker",
+        "description": "Played cards with Heart suit give +3 mult when scored",
+        "type": "Dynamic",
+        "triggers": [
+            {
+                "triggerName": "checkHeart",
+                "triggerType": "Listener",
+                "triggerScript": "if (handContainsSuit(hand, \"Heart\")) {*add3Mult*}"
+            },
+        ],
+        "effects": [
+            {
+                "effectName": "add3Mult",
+                "effectScript": 'mult += 3",
+            }
+        ],
+        "base_value": 5,
+        "rarity": "common"
+    },
+    {
         "name": "Joker",
         "description": "+4 mult",
         "type": "Static",

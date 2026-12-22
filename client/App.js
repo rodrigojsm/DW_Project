@@ -11,6 +11,7 @@ function on(selector, handler) {
 }
 
 // ---------- State ----------
+let currentLoggedInUser = ''
 let selectedJokers = []
 let allCards = []
 let selectedCards = [null, null, null, null, null]
@@ -34,6 +35,7 @@ async function startup() {
 	on('#screen-login .login', async () => {
 		if (await checkLogin()) {
 			show('screen-calculator')
+			currentLoggedInUser = document.getElementById('name').value.trim() 
 		} else {
 			alert('Wrong username or password')
 		}
@@ -58,7 +60,10 @@ async function startup() {
 
 	// Calculator screen
 	on('#screen-calculator .Add_Joker', () => show('screen-joker'))
-	on('#screen-calculator .Exit',      () => show('screen-login'))
+	on('#screen-calculator .Exit',      () => {
+		currentLoggedInUser = ''
+		show('screen-login')
+	})
 	on('#screen-calculator .Remove_Joker', () => {
 		selectedJokers.pop()
 		renderSelectedJokers()
@@ -247,7 +252,8 @@ async function calculate() {
 			givenCards: cards,                    // the card objects chosen from the database
 			givenJokerNames: selectedJokers,
 			givenHandLevel: 1,
-			givenBlind: 'Normal'
+			givenBlind: 'Normal',
+			givenUserToUpdate: currentLoggedInUser
 		})
 		scoreBox.value = result.score
 	} catch (err) {

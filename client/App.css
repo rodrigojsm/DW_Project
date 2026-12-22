@@ -1,9 +1,12 @@
-
 @font-face {
     font-family: "BalatroFont";
     src: url("../fonts/m6x11plus.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
+}
+
+:root {
+    --u: min(100vw / 1920, 100vh / 1010);
 }
 
 body {
@@ -20,7 +23,7 @@ body {
    LOGIN 
    ===================================================================== */
 #screen-login {
-    padding: 8px;
+    padding: calc(8 * var(--u));
     font-family: "BalatroFont", monospace;
     overflow-x: auto;
     overflow-y: auto;
@@ -40,13 +43,13 @@ body {
 
     .viewport-header {
         font-family: "BalatroFont", monospace;
-        font-size: 2vw;
+        font-size: calc(38 * var(--u));
         color: white;
 
-        text-shadow: 4px 4px 0 #000;
+        text-shadow: calc(4 * var(--u)) calc(4 * var(--u)) 0 #000;
 
         text-align: center;
-        letter-spacing: 2px;
+        letter-spacing: calc(2 * var(--u));
     }
 
     .button {
@@ -57,7 +60,7 @@ body {
         z-index: 10;
 
         display: flex;
-        gap: 40px;
+        gap: calc(40 * var(--u));
         justify-content: center;
         align-items: center;
     }
@@ -65,15 +68,15 @@ body {
     .login,
     .authenticate {
         font-family: "BalatroFont", monospace;
-        font-size: 30px;
+        font-size: calc(30 * var(--u));
 
         color: white;
-        text-shadow: 3px 3px 0 #000;
+        text-shadow: calc(3 * var(--u)) calc(3 * var(--u)) 0 #000;
 
-        padding: 24px 64px;
+        padding: calc(24 * var(--u)) calc(64 * var(--u));
 
         border: none;
-        border-radius: 10px;
+        border-radius: calc(10 * var(--u));
 
         cursor: pointer;
 
@@ -90,17 +93,17 @@ body {
 
     & input[type="text"] {
         width: 100%;
-        max-width: 400px;
-        padding: 10px 12px;
+        max-width: calc(400 * var(--u));
+        padding: calc(10 * var(--u)) calc(12 * var(--u));
 
-        border: 4px solid #000000;
-        border-radius: 8px;
+        border: calc(4 * var(--u)) solid #000000;
+        border-radius: calc(8 * var(--u));
         font-family: sans-serif;
-        font-size: 32px;
+        font-size: calc(32 * var(--u));
         box-sizing: border-box;
 
         display: block;
-        margin: 150px auto 100px auto;
+        margin: calc(150 * var(--u)) auto calc(100 * var(--u)) auto;
     }
 }
 
@@ -109,7 +112,7 @@ body {
    CALCULATOR
    ===================================================================== */
 #screen-calculator {
-    padding: 8px; 
+    padding: calc(8 * var(--u)); 
     font-family: "BalatroFont", monospace;
     overflow-x: auto;
     overflow-y: auto;
@@ -131,17 +134,17 @@ body {
         position: fixed;
 
         font-family: "BalatroFont", monospace;
-        font-size: 30px;
+        font-size: calc(30 * var(--u));
 
         color: white;
-        text-shadow: 3px 3px 0 #000;
+        text-shadow: calc(3 * var(--u)) calc(3 * var(--u)) 0 #000;
         text-align: center;
 
         bottom: 25%;
         left: 50%;
         transform: translateX(-50%);
 
-        padding: 25px;
+        padding: calc(25 * var(--u));
     }
 
     .no-pointer {
@@ -153,14 +156,14 @@ body {
     .Add_Joker,
     .Choose_Card {
         font-family: "BalatroFont", monospace;
-        font-size: 60px;
+        font-size: calc(60 * var(--u));
         color: white;
-        text-shadow: 3px 3px 0 #000;
-        width: 71px;
-        height: 95px;
+        text-shadow: calc(3 * var(--u)) calc(3 * var(--u)) 0 #000;
+        width: calc(71 * var(--u));
+        height: calc(95 * var(--u));
 
         border: none;
-        border-radius: 20px;
+        border-radius: calc(20 * var(--u));
 
         display: flex;
         justify-content: center;
@@ -173,7 +176,7 @@ body {
         position: fixed;
         display: flex;
         flex-direction: row;
-        gap: 160px;
+        gap: calc(160 * var(--u));
 
         width: fit-content;
         bottom: 45%;
@@ -182,11 +185,11 @@ body {
     }
 
     .Choose_Card {
-        font-size: 25px;
+        font-size: calc(25 * var(--u));
         background-color: #fda200;
 
-        width: 71px;
-        height: 95px;
+        width: calc(71 * var(--u));
+        height: calc(95 * var(--u));
 
         display: flex;
         justify-content: center;
@@ -194,7 +197,7 @@ body {
         text-align: center;
 
         border: none;
-        border-radius: 20px;
+        border-radius: calc(20 * var(--u));
     }
 
     .joker_row {
@@ -206,18 +209,18 @@ body {
         display: flex;
         flex-direction: row;
         align-items: center;
-        gap: 20px;
+        gap: calc(20 * var(--u));
     }
 
     .joker_slots {
         display: flex;
         flex-direction: row;
         align-items: center;
-        gap: 150px;
+        gap: calc(150 * var(--u));
     }
 
     .joker_slots img {
-        width: 100px;
+        width: calc(100 * var(--u));
         height: auto;
         display: block;
     }
@@ -239,23 +242,23 @@ body {
         background-color: #009dff;
 
         font-family: "BalatroFont", monospace;
-        font-size: 60px;
+        font-size: calc(60 * var(--u));
         color: white;
-        text-shadow: 3px 3px 0 #000;
+        text-shadow: calc(3 * var(--u)) calc(3 * var(--u)) 0 #000;
 
         border: none;
-        border-radius: 15px;
+        border-radius: calc(15 * var(--u));
     }
 
     .Exit,
     .History {
         position: fixed;
-        padding: 20px 80px;
+        padding: calc(20 * var(--u)) calc(80 * var(--u));
 
         font-family: "BalatroFont", monospace;
-        font-size: 60px;
+        font-size: calc(60 * var(--u));
         color: white;
-        text-shadow: 3px 3px 0 #000;
+        text-shadow: calc(3 * var(--u)) calc(3 * var(--u)) 0 #000;
     }
 
     .Exit {
@@ -272,7 +275,7 @@ body {
         width: 100%;
         height: 100%;
         object-fit: contain;
-        border-radius: 10px;
+        border-radius: calc(10 * var(--u));
     }
 }
 
@@ -285,10 +288,10 @@ body {
     background-color: #5f7377;
 
     font-family: "BalatroFont", monospace;
-    font-size: 35px;
+    font-size: calc(35 * var(--u));
 
     color: white;
-    text-shadow: 3px 3px 0 #000;
+    text-shadow: calc(3 * var(--u)) calc(3 * var(--u)) 0 #000;
     text-align: center;
 
     overflow-x: auto;
@@ -297,14 +300,14 @@ body {
     .top-line,
     .bottom-line {
         border: none;
-        height: 4px;
+        height: calc(4 * var(--u));
         background-color: #ccc;
         margin: 0;
     }
 
     .vl {
         position: relative;
-        height: 200px;
+        height: calc(200 * var(--u));
         width: 100%;
     }
 
@@ -314,7 +317,7 @@ body {
 
         display: block;
         height: 100%;
-        width: 4px;
+        width: calc(4 * var(--u));
 
         background-color: #ccc;
     }
@@ -334,7 +337,7 @@ body {
         transform: translate(-50%, -50%);
 
         display: flex;
-        gap: 480px;
+        gap: calc(480 * var(--u));
         justify-content: center;
         align-items: center;
         cursor: pointer;
@@ -347,17 +350,17 @@ body {
         border: none;
 
         font-family: "BalatroFont", monospace;
-        font-size: 60px;
+        font-size: calc(60 * var(--u));
         color: white;
-        text-shadow: 3px 3px 0 #000;
+        text-shadow: calc(3 * var(--u)) calc(3 * var(--u)) 0 #000;
     }
 
     .joker_list {
         display: flex;
         flex-wrap: wrap;
-        gap: 20px;
+        gap: calc(20 * var(--u));
         justify-content: center;
-        padding: 30px;
+        padding: calc(30 * var(--u));
     }
 
     .joker_list button {
@@ -368,7 +371,7 @@ body {
     }
 
     .joker_list img {
-        width: 142px;
+        width: calc(142 * var(--u));
         height: auto;
         display: block;
     }
@@ -384,10 +387,10 @@ body {
     background-color: #5f7377;
 
     font-family: "BalatroFont", monospace;
-    font-size: 35px;
+    font-size: calc(35 * var(--u));
 
     color: white;
-    text-shadow: 3px 3px 0 #000;
+    text-shadow: calc(3 * var(--u)) calc(3 * var(--u)) 0 #000;
     text-align: center;
 
     overflow: hidden;
@@ -395,14 +398,14 @@ body {
     .top-line,
     .bottom-line {
         border: none;
-        height: 4px;
+        height: calc(4 * var(--u));
         background-color: #ccc;
         margin: 0;
     }
 
     .vl {
         position: relative;
-        height: 200px;
+        height: calc(200 * var(--u));
         width: 100%;
     }
 
@@ -412,7 +415,7 @@ body {
 
         display: block;
         height: 400%;
-        width: 4px;
+        width: calc(4 * var(--u));
 
         background-color: #ccc;
     }
@@ -439,7 +442,7 @@ body {
         grid-template-columns: repeat(4, 1fr);
         width: 100%;
 
-        font-size: 75px;
+        font-size: calc(75 * var(--u));
 
         align-items: center;
     }
@@ -450,7 +453,7 @@ body {
 
         font-family: "BalatroFont", monospace;
         color: white;
-        text-shadow: 3px 3px 0 #000;
+        text-shadow: calc(3 * var(--u)) calc(3 * var(--u)) 0 #000;
         font-size: inherit;
         gap: inherit;
 
@@ -461,8 +464,8 @@ body {
 
     & button:hover,
     & button.selected {
-        outline: 3px solid #ccc;
-        border-radius: 10px;
+        outline: calc(3 * var(--u)) solid #ccc;
+        border-radius: calc(10 * var(--u));
     }
 
     & button.card_result:hover {
@@ -474,7 +477,7 @@ body {
         grid-template-columns: repeat(4, 1fr);
         width: 100%;
 
-        margin-top: 30px;
+        margin-top: calc(30 * var(--u));
     }
 
     .suit_buttons,
@@ -486,8 +489,8 @@ body {
     }
 
     .suit_buttons {
-        font-size: 60px;
-        gap: 60px;
+        font-size: calc(60 * var(--u));
+        gap: calc(60 * var(--u));
     }
 
     .grid-container {
@@ -499,12 +502,12 @@ body {
                              "button9 button10"
                              "button11 button12"
                              "button13 button14";
-        column-gap: 100px;
-        row-gap: 30px;
+        column-gap: calc(100 * var(--u));
+        row-gap: calc(30 * var(--u));
     }
 
     .modifier_buttons {
-        font-size: 60px;
+        font-size: calc(60 * var(--u));
     }
 
     .card_button {
@@ -516,7 +519,7 @@ body {
     .card_list {
         display: flex;
         flex-wrap: wrap;
-        gap: 10px;
+        gap: calc(10 * var(--u));
         justify-content: center;
         max-height: 60vh;
         overflow-y: auto;
@@ -530,7 +533,7 @@ body {
 
     .card_list img {
         display: block;
-        width: 120px;
+        width: calc(120 * var(--u));
         height: auto;
     }
 }

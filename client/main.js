@@ -3,7 +3,7 @@ const path = require('path')
 const { MongoClient } = require('mongodb')
 const { calculateAll } = require('../server/loadCalculations')
 
-const mongo = new MongoClient('mongodb://127.0.0.1:27017')
+const mongo = new MongoClient('mongodb://127.0.0.1:6000')
 
 const fs = require('fs')
 

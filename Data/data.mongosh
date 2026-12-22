@@ -63,7 +63,7 @@ db.Jokers.insertMany([
             {
                 "triggerName": "checkPair",
                 "triggerType": "Action",
-                "triggerScript": "if (hand.contains(\"Pair\")) {*add8Mult*}"
+                "triggerScript": "if (handContains(hand, \"Pair\")) {*add8Mult*}"
             },
         ],
         "effects": [
@@ -83,7 +83,7 @@ db.Jokers.insertMany([
             {
                 "triggerName": "PassCheck",
                 "triggerType": "Action",
-                "triggerScript": "if (True) {*add4Mult*}"
+                "triggerScript": "if (true) {*add4Mult*}"
             },
         ],
         "effects": [

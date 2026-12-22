@@ -21,6 +21,7 @@ export async function getUser(username){
 }
 
 export async function addUser(userToAdd) {
+    console.log(userToAdd)
     await DB.collection('Users').insertOne(userToAdd)
 }
 

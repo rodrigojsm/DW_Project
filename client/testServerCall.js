@@ -80,7 +80,7 @@ async function main(){
         body: JSON.stringify({hand: exampleHand, jokersNames: ['Joker', 'Jolly Joker', 'Lusty Joker'], handLevel: 4, blind: 'Normal', userToUpdate: 'Example1'}),
         headers: { 'Content-Type': 'application/json'}
     }
-    testAPI('http://localhost:3000/calculations', requestBodyCalc)
+    testAPI('http://10.17.0.225:3000/calculations', requestBodyCalc)
 
     // Test Database Extraction
     const requestBodyDtbs = {
@@ -92,21 +92,21 @@ async function main(){
         body: JSON.stringify({username: 'test1', password: 'adition1', email: 'testing1@test.com'}),
         headers: { 'Content-Type': 'application/json'}
     }
-    // testAPI('http://localhost:3000/database/jokers', requestBodyDtbs)
+    testAPI('http://10.17.0.225:3000/database/jokers', requestBodyDtbs)
     
-    // testAPI('http://localhost:3000/database/joker/Joker', requestBodyDtbs)
+    testAPI('http://10.17.0.225:3000/database/joker/Joker', requestBodyDtbs)
     
-    // testAPI('http://localhost:3000/database/user/Example1/Pass1', requestBodyDtbs)
+    testAPI('http://10.17.0.225:3000/database/user/Example1/Pass1', requestBodyDtbs)
     
-    // testAPI('http://localhost:3000/database/user/Example1/Pass2', requestBodyDtbs)
+    testAPI('http://10.17.0.225:3000/database/user/Example1/Pass2', requestBodyDtbs)
     
-    // testAPI('http://localhost:3000/database/user/Example1', requestBodyDtbs)
+    testAPI('http://10.17.0.225:3000/database/user/Example1', requestBodyDtbs)
     
-    // testAPI('http://localhost:3000/database/user/Example1000', requestBodyDtbs)
+    testAPI('http://10.17.0.225:3000/database/user/Example1000', requestBodyDtbs)
     
     // testAPI('http://localhost:3000/addUser', requestBodyUser)
 
-    // testAPI('http://localhost:3000/database/user/test1/adition1', requestBodyDtbs)
+    testAPI('http://10.17.0.225:3000/database/user/test1/adition1', requestBodyDtbs)
 }
 
 async function testAPI(APIToTest, requestBody){

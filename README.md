@@ -81,3 +81,12 @@ Logic behind the calculations.
 HTML;
 css;
 Connect database functions.
+
+## GenAI Used:
+
+Generative Ai was used for these topics:
+* Error detections and corrections,
+* Showcasing some more advanced functions and commands of the given topics
+* Research for methods of connection
+
+AI usage was keep to a minimum, and all code was reviewed and tested by a human being

@@ -77,7 +77,7 @@ async function main(){
     // Test Calculations
     const requestBodyCalc = {
         method: 'POST',
-        body: JSON.stringify({hand: exampleHand, jokersNames: ['Joker', 'Jolly Joker'], handLevel: 4, blind: 'Normal', userToUpdate: 'Example1'}),
+        body: JSON.stringify({hand: exampleHand, jokersNames: ['Joker', 'Jolly Joker', 'Lusty Joker'], handLevel: 4, blind: 'Normal', userToUpdate: 'Example1'}),
         headers: { 'Content-Type': 'application/json'}
     }
     testAPI('http://localhost:3000/calculations', requestBodyCalc)

@@ -487,7 +487,7 @@ function handContainsRank(hand, rank){
 }
 
 function handContainsSuit(hand, suit){
-    for (card of hand){
+    for (let card of hand){
         if (card.cardSuit == suit){
             return true
         }

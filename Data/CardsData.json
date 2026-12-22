@@ -27,6 +27,34 @@
         "cardEnhancement": "None",
         "cardSeal": "None",
         "cardImage": "Ace_of_Diamonds"
+    },
+    {                                
+        "cardRank": "Kings",
+        "cardSuit": "Spades",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "King_of_Spades"
+    },
+    {                                
+        "cardRank": "Kings",
+        "cardSuit": "Hearts",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "King_of_Hearts"
+    },
+    {                                
+        "cardRank": "Kings",
+        "cardSuit": "Clubs",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "King_of_Clubs"
+    },
+    {                                
+        "cardRank": "Kings",
+        "cardSuit": "Diamonds",
+        "cardEnhancement": "None",
+        "cardSeal": "None",
+        "cardImage": "King_of_Diamonds"
     }
     ]
 }

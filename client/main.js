@@ -198,7 +198,7 @@ ipcMain.handle('register-user', async (event, username, password) => {
 ipcMain.handle('get-jokers', async (event, type) => {
     try {
 		const foundJokers = await callServer('http://localhost:3000/database/jokers', GENERIC_REQUEST_BODY_DB)
-		return foundJokers
+		return foundJokers.filter(joker => joker.type === type)
     } catch (err) {
         console.error('get-jokers error:', err)
         return []

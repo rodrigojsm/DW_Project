@@ -58,7 +58,7 @@ db.Jokers.insertMany([
     {
         "name": "Jolly Joker",
         "description": "+8 mult if played hand contains a Pair",
-        "type": "Dynamic",
+        "type": "Static",
         "triggers": [
             {
                 "triggerName": "checkPair",
@@ -95,4 +95,44 @@ db.Jokers.insertMany([
         "base_value": 4,
         "rarity": "common"
     },
+    {
+        "name": "Abstract Joker",
+        "description": "+3 Mult for each Joker card (Currently +0 Mult)",
+        "type": "Dynamic",
+        "triggers": [
+            {
+                "triggerName": "addMultPerJoker",
+                "triggerType": "Action",
+                "triggerScript": "{*addMult*}"
+            },
+        ],
+        "effects": [
+            {
+                "effectName": "addMult",
+                "effectScript": "mult += 3 * jokerCount",
+            }
+        ],
+        "base_value": 5,
+        "rarity": "common"
+    },
+    {
+        "name": "Joker Stencil",
+        "description": "X1 Mult for each empty Joker, slot Joker Stencil included (Currently X1)",
+        "type": "Dynamic",
+        "triggers": [
+            {
+                "triggerName": "timesMultPerSpace",
+                "triggerType": "Action",
+                "triggerScript": "{*timesMult*}"
+            },
+        ],
+        "effects": [
+            {
+                "effectName": "timesMult",
+                "effectScript": "mult *= (6 - jokerCount)",
+            }
+        ],
+        "base_value": 5,
+        "rarity": "uncommon"
+    }
 ])

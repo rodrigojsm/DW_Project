@@ -207,7 +207,7 @@ function calculateJokers(jokers, hand, handType, handLevel, blind, chips, mult, 
     let result = {}
 
     for (let joker of jokers){
-        result = executeJoker(joker, hand, handType, handLevel, blind, chips, mult, expectedAction)
+        result = executeJoker(joker, jokers.length, hand, handType, handLevel, blind, chips, mult, expectedAction)
         chips = result.chips
         mult = result.mult
     }
@@ -215,7 +215,7 @@ function calculateJokers(jokers, hand, handType, handLevel, blind, chips, mult, 
     return {chips, mult}
 }
 
-function executeJoker(joker, hand, handType, handLevel, blind, chips, mult, expectedAction){
+function executeJoker(joker, jokerCount, hand, handType, handLevel, blind, chips, mult, expectedAction){
     let modifiedTriggersJoker = joker
     const jokerEffects = joker.effects
     let toExecuteCode = ""

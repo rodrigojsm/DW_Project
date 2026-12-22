@@ -6,6 +6,7 @@
     "start": "electron ."
   },
   "dependencies": {
-    "electron": "^45.8.2"
+    "electron": "^45.8.2",
+    "mongodb": "^8.0.0"
   }
 }

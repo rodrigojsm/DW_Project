@@ -120,7 +120,8 @@ export function calculateAll(jokers, hand, handLevel, blind, userToUpdate){
 }
 
 function sanitizeHand(hand){
-    for (let card in hand){
+    // console.log(hand)
+    for (let card of hand){
         card.cardRank = normalizeRank(card.cardRank)
         card.cardSuit = normalizeSuit(card.cardSuit)
     }
@@ -235,18 +236,36 @@ function executeJoker(joker, hand, handType, handLevel, blind, chips, mult, expe
 function handContains(cards, handType){
     const handInfo = handInformation(cards)
 
-    if (handInfo.mostCommonGroupCount === 5     && handInfo.isFlush)                                                    return handType === 'Flush_Five'
-    if (handInfo.mostCommonGroupCount === 3     && handInfo.secondMostCommonGroupCount === 2     && handInfo.isFlush)   return handType === 'Flush_House'
-    if (handInfo.mostCommonGroupCount === 5)                                                                            return handType === 'Five_of_a_Kind'
-    if (handInfo.isStraight                     && handInfo.isFlush)                                                    return handType === 'Straight_Flush'
-    if (handInfo.mostCommonGroupCount === 4)                                                                            return handType === 'Four_of_a_Kind'
-    if (handInfo.mostCommonGroupCount === 3     && handInfo.secondMostCommonGroupCount === 2)                           return handType === 'Full_House'
-    if (handInfo.isFlush)                                                                                               return handType === 'Flush'
-    if (handInfo.isStraight)                                                                                            return handType === 'Straight'
-    if (handInfo.mostCommonGroupCount === 3)                                                                            return handType === 'Three_of_a_Kind'
-    if (handInfo.mostCommonGroupCount === 2     && handInfo.secondMostCommonGroupCount === 2)                           return handType === 'Two_Pair'
-    if (handInfo.mostCommonGroupCount === 2)                                                                            return handType === 'Pair'
-    else                                                                                                                return handType === 'High_Card'
+    switch (handType) {
+        case 'Flush_Five':
+            return handInfo.mostCommonGroupCount >= 5     && handInfo.isFlush
+        case 'Flush_House':
+            return handInfo.mostCommonGroupCount >= 3     && handInfo.secondMostCommonGroupCount >= 2     && handInfo.isFlush
+        case 'Five_of_a_Kind':
+            return handInfo.mostCommonGroupCount >= 5
+        case 'Straight_Flush':
+            return handInfo.isStraight                     && handInfo.isFlush
+        case 'Four_of_a_Kind':
+            return handInfo.mostCommonGroupCount >= 4
+        case 'Full_House':
+            return handInfo.mostCommonGroupCount >= 3     && handInfo.secondMostCommonGroupCount >= 2
+        case 'Flush':
+            return handInfo.isFlush
+        case 'Straight':
+            return handInfo.isStraight
+        case 'Three_of_a_Kind':
+            return handInfo.mostCommonGroupCount >= 3
+        case 'Two_Pair':
+            return handInfo.mostCommonGroupCount >= 2     && handInfo.secondMostCommonGroupCount >= 2
+        case 'Pair':
+            return handInfo.mostCommonGroupCount >= 2
+        case 'High_Card':
+            return true
+    
+        default:
+            return false
+    }
+    
 }
 
 // Second iteration of counting finding if hand contains, too long and messy (v2)

@@ -153,7 +153,7 @@ async function callServer(url, requestBody){
     let resultExtracted = await result.body.values().next()
     let resultStr = String.fromCharCode(...resultExtracted.value)
     let resultJSON = JSON.parse(resultStr)
-	console.log(resultJSON)
+	// console.log(resultJSON)
 	return resultJSON
 }
 
@@ -209,7 +209,7 @@ ipcMain.handle('get-jokers', async (event, type) => {
 
 ipcMain.handle('calculate', async (event, { givenCards, givenJokerNames, givenHandLevel, givenBlind }) => {
     try {
-		console.log(currentLoggedInUser)
+		// console.log(currentLoggedInUser)
 
 		const calculationsRequestBody = {
 			method: 'POST',
@@ -217,7 +217,7 @@ ipcMain.handle('calculate', async (event, { givenCards, givenJokerNames, givenHa
 			headers: { 'Content-Type': 'application/json'}
 		}
 
-		console.log(calculationsRequestBody.body)
+		// console.log(calculationsRequestBody.body)
 		
         // const result = calculateAll(jokers, handCards, handLevel, blind)
 		const result = await callServer('http://localhost:3000/calculations', calculationsRequestBody)

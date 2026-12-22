@@ -244,10 +244,10 @@ async function calculate() {
 
 	try {
 		const result = await ipcRenderer.invoke('calculate', {
-			cards,                    // the card objects chosen from the database
-			jokerNames: selectedJokers,
-			handLevel: 1,
-			blind: 'Normal'
+			givenCards: cards,                    // the card objects chosen from the database
+			givenJokerNames: selectedJokers,
+			givenHandLevel: 1,
+			givenBlind: 'Normal'
 		})
 		scoreBox.value = result.score
 	} catch (err) {

@@ -19,7 +19,7 @@ http.createServer(async (message, response) => {
             if (urlComponents[1] === 'calculations'){
 
                 let jokers = []
-                for (const JokerName in bodyJSON.jokersNames) {
+                for (const JokerName of bodyJSON.jokersNames) {
                     const joker = await db.getSingleJoker(JokerName)
                     if (joker) jokers.push(joker)
                     else console.warn('Joker not found in database (ignored):', JokerName)

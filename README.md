@@ -53,6 +53,8 @@ Run: 'node ./server/mainServer.js'
 
 Run: 'mongod --port 6000 --dbpath ./Data/db'
 
+To populate database use: mongosh --port 6000 < ./Data/data.mongosh
+
 ### Electron App:
 
 Run: 'pnpm electron .\client\main.js'
